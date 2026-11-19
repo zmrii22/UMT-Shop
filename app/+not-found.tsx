@@ -1,17 +1,21 @@
 import { Link, Stack } from 'expo-router';
-import { StyleSheet } from 'react-native';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
 
-import { Text, View } from '@/components/Themed';
+import { colors } from '@/lib/theme';
 
 export default function NotFoundScreen() {
   return (
     <>
-      <Stack.Screen options={{ title: 'Oops!' }} />
+      <Stack.Screen options={{ title: 'Missing page' }} />
       <View style={styles.container}>
-        <Text style={styles.title}>This screen doesn't exist.</Text>
-
-        <Link href="/" style={styles.link}>
-          <Text style={styles.linkText}>Go to home screen!</Text>
+        <Text style={styles.title}>That page is missing.</Text>
+        <Text style={styles.description}>
+          The route may have moved while UMTShop is still being built.
+        </Text>
+        <Link href="/(tabs)/home" asChild>
+          <Pressable style={styles.button}>
+            <Text style={styles.buttonText}>Back to home</Text>
+          </Pressable>
         </Link>
       </View>
     </>
@@ -23,18 +27,31 @@ const styles = StyleSheet.create({
     flex: 1,
     alignItems: 'center',
     justifyContent: 'center',
-    padding: 20,
+    backgroundColor: colors.sand,
+    paddingHorizontal: 32,
   },
   title: {
-    fontSize: 20,
-    fontWeight: 'bold',
+    fontSize: 30,
+    fontWeight: '700',
+    color: colors.ink,
   },
-  link: {
-    marginTop: 15,
-    paddingVertical: 15,
+  description: {
+    marginTop: 12,
+    textAlign: 'center',
+    fontSize: 16,
+    lineHeight: 24,
+    color: colors.slate600,
   },
-  linkText: {
-    fontSize: 14,
-    color: '#2e78b7',
+  button: {
+    marginTop: 24,
+    borderRadius: 999,
+    backgroundColor: colors.brand600,
+    paddingHorizontal: 20,
+    paddingVertical: 16,
+  },
+  buttonText: {
+    fontSize: 16,
+    fontWeight: '600',
+    color: colors.white,
   },
 });

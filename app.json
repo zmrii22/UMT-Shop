@@ -1,27 +1,23 @@
 {
   "expo": {
-    "name": "umtshop",
-    "slug": "umtshop",
+    "name": "UMTShop",
+    "slug": "umt-shop",
     "version": "1.0.0",
     "orientation": "portrait",
-    "icon": "./assets/images/icon.png",
+    "icon": "./assets/logo.png",
     "scheme": "umtshop",
     "userInterfaceStyle": "automatic",
-    "newArchEnabled": true,
-    "splash": {
-      "image": "./assets/images/splash-icon.png",
-      "resizeMode": "contain",
-      "backgroundColor": "#ffffff"
-    },
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "com.umtshop.app"
     },
     "android": {
+      "package": "com.umtshop.app",
+      "googleServicesFile": "./google-services.json",
       "adaptiveIcon": {
         "foregroundImage": "./assets/images/adaptive-icon.png",
         "backgroundColor": "#ffffff"
       },
-      "edgeToEdgeEnabled": true,
       "predictiveBackGestureEnabled": false
     },
     "web": {
@@ -31,8 +27,29 @@
     },
     "plugins": [
       "expo-router",
-      "expo-web-browser"
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/images/splash-icon.png",
+          "resizeMode": "contain",
+          "backgroundColor": "#ffffff"
+        }
+      ],
+      [
+        "expo-notifications",
+        {
+          "icon": "./assets/images/notification-icon.png",
+          "color": "#147f5e"
+        }
+      ],
+      "expo-web-browser",
+      "expo-asset"
     ],
+    "extra": {
+      "eas": {
+        "projectId": "b94e54d4-718a-49d2-bf4d-0bc48ab9dd41"
+      }
+    },
     "experiments": {
       "typedRoutes": true
     }

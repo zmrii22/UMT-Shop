@@ -15,8 +15,8 @@ The system provides a verified and structured marketplace flow for student-to-st
 
 ## Tech Stack
 
-- **Frontend:** React Native (Expo SDK 54), Expo Router, TypeScript
-- **Styling:** NativeWind + custom UI components
+- **Frontend:** React Native (Expo SDK 58), Expo Router, TypeScript
+- **Styling:** React Native StyleSheet + custom UI components
 - **Backend/Data:** Firebase (Authentication + Realtime Database)
 - **Media Upload:** Cloudinary
 - **Payments:** ToyyibPay (checkout and status handling)
@@ -93,31 +93,31 @@ The system provides a verified and structured marketplace flow for student-to-st
 
 ## Run Locally
 
-```bash
-npm install
-npm run start
-```
+Use a supported Node.js version: 22.13+ on Node 22, 24.3+ on Node 24, or Node 26+.
 
-Then open:
-- iOS (Expo Go): press `i`
-- Android (Expo Go/dev build): press `a`
-- Web: `npm run web`
+1. Install dependencies with `npm ci`.
+2. Copy `.env.example` to `.env` and configure the services you use.
+3. Run `npm run start:go -- --clear` and scan the QR code with Expo Go for SDK 58.
 
-## Build/Deploy Notes
+For a development build, run `npm run start:dev`. For web, run `npm run web`.
 
-- Cursor static export helper:
-  - `npm run build:web:cursor`
-- Mobile production builds are handled with EAS (`eas build`).
-- Keep secrets out of git; store runtime keys in environment or secure config.
+## Build and Validation
 
-## Repository Structure (Main)
+- Type checking: `npx tsc --noEmit`.
+- Expo compatibility: `npx expo-doctor`.
+- Mobile builds: use the profiles in `eas.json` with EAS Build. Rebuild development clients after SDK upgrades.
+- For Android native builds, provide your own `google-services.json` at the project root.
+- Local environment files, credentials, and Google service configuration are excluded from Git.
 
-- `app/` -> Expo Router screens and navigation
-- `components/` -> reusable UI components
-- `providers/` -> app state providers (auth/theme/etc.)
-- `lib/` -> service integrations and utilities
-- `assets/` -> images/icons/fonts
-- `scripts/` -> build helper scripts
+## Repository Structure
+
+- `app/` ? Expo Router screens and navigation.
+- `components/` ? reusable UI components.
+- `context/`, `hooks/`, and `store/` ? application state.
+- `services/` and `lib/` ? integrations and application logic.
+- `types/` and `utils/` ? shared types and helpers.
+- `assets/` ? images, icons, and fonts.
+- `docs/` ? service configuration notes.
 
 ## Project Status
 
